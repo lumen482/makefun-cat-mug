@@ -94,10 +94,23 @@ INK = (35, 24, 20)
 
 def draw_background(buf):
     gradient(buf, WALL_TOP, WALL_BOTTOM)
+    # A window on the back wall fills the empty upper field: night sky, a moon, a curtain.
+    wx0, wy0, wx1, wy1 = int(W * 0.52), int(H * 0.04), int(W * 0.96), int(H * 0.24)
+    polygon(buf, [(wx0 - 18, wy0 - 18), (wx1 + 18, wy0 - 18), (wx1 + 18, wy1 + 18), (wx0 - 18, wy1 + 18)], (58, 52, 66))
+    polygon(buf, [(wx0, wy0), (wx1, wy0), (wx1, wy1), (wx0, wy1)], (16, 22, 44))
+    moon_x, moon_y = int(wx1 - (wx1 - wx0) * 0.25), int(wy0 + (wy1 - wy0) * 0.35)
+    ellipse(buf, moon_x, moon_y, 46, 46, (238, 238, 208))
+    ellipse(buf, moon_x + 16, moon_y - 10, 40, 40, (16, 22, 44))
+    for i, (cx, cy, r) in enumerate([(wx0 + 60, wy0 + 40, 3), (wx0 + 150, wy0 + 90, 2), (wx0 + 230, wy0 + 30, 3),
+                                    (wx0 + 320, wy0 + 70, 2), (wx0 + 90, wy0 + 140, 2), (wx0 + 280, wy0 + 130, 3)]):
+        ellipse(buf, cx, cy, r, r, (225, 230, 240))
+    # the window's frame: a cross bar
+    polygon(buf, [(wx0 + (wx1 - wx0) // 2 - 8, wy0), (wx0 + (wx1 - wx0) // 2 + 8, wy0), (wx0 + (wx1 - wx0) // 2 + 8, wy1), (wx0 + (wx1 - wx0) // 2 - 8, wy1)], (58, 52, 66))
+    polygon(buf, [(wx0, wy0 + (wy1 - wy0) // 2 - 8), (wx1, wy0 + (wy1 - wy0) // 2 - 8), (wx1, wy0 + (wy1 - wy0) // 2 + 8), (wx0, wy0 + (wy1 - wy0) // 2 + 8)], (58, 52, 66))
     # The table fills the lower part: its top surface is where the cat, the mug and the
     # puddle sit (their shadows land on it), its lit edge crosses the frame, and the
     # floor is only a thin strip at the bottom, so nothing floats.
-    table_top = int(H * 0.38)
+    table_top = int(H * 0.30)
     polygon(buf, [(0, table_top + 30), (W, table_top - 10), (W, H), (0, H)], TABLE)
     polygon(buf, [(0, table_top + 30), (W, table_top - 10), (W, table_top + 90), (0, table_top + 130)], TABLE_LIGHT)
     polygon(buf, [(0, table_top + 130), (W, table_top + 90), (W, H), (0, H)], TABLE_DARK)
@@ -115,7 +128,7 @@ def draw_puddle(buf):
     # a thin stream from the mug's mouth into the puddle
     polygon(buf, [(800, 800), (820, 798), (860, 856), (840, 860)], (86, 54, 34))
     # a drip toward the table's edge
-    ellipse(buf, 980, 900, 8, 14, (86, 54, 34))
+    ellipse(buf, 940, 884, 8, 14, (86, 54, 34))
 
 
 def draw_mug(buf):
@@ -189,8 +202,8 @@ def draw_cat(buf):
         for k in (-1, 0, 1):
             ellipse(buf, cx + side * 54 + k * 16, 890, 6, 10, shade(CREAM, 0.85))
     # one drop of sweat beside the cheek: the only crack in the act
-    ellipse(buf, cx - 176, 520, 13, 19, (150, 205, 240))
-    ellipse(buf, cx - 178, 513, 5, 8, (220, 240, 252))
+    ellipse(buf, cx - 196, 556, 13, 19, (150, 205, 240))
+    ellipse(buf, cx - 198, 549, 5, 8, (220, 240, 252))
 
 
 # ---------------------------------------------------------------- output
