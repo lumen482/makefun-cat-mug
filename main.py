@@ -111,7 +111,7 @@ def draw_puddle(buf):
     blob = [(900, 860, 150, 34), (1000, 872, 80, 22), (840, 880, 90, 20)]
     for cx, cy, rx, ry in blob:
         ellipse(buf, cx, cy, rx, ry, (86, 54, 34))
-    ellipse(buf, 920, 856, 70, 9, (140, 96, 60))
+    ellipse(buf, 920, 856, 70, 9, (86, 54, 34))
     # a thin stream from the mug's mouth into the puddle
     polygon(buf, [(800, 800), (820, 798), (860, 856), (840, 860)], (86, 54, 34))
     # a drip toward the table's edge
@@ -122,9 +122,9 @@ def draw_mug(buf):
     """A white mug lying on its side on the table, mouth toward the puddle, handle up."""
     # shadow under the mug
     ellipse(buf, 720, 840, 150, 26, shade(TABLE, 0.6))
-    # the handle, a clear ring standing up from the body
-    ellipse(buf, 690, 700, 52, 48, MUG)
-    ellipse(buf, 690, 700, 28, 24, shade(TABLE, 0.92))
+    # the handle, a clear ring on the visible end of the body
+    ellipse(buf, 742, 712, 40, 36, MUG)
+    ellipse(buf, 742, 712, 20, 17, shade(TABLE, 0.9))
     body = [(600, 736), (760, 728), (766, 820), (604, 828)]
     polygon(buf, body, MUG)
     polygon(buf, [(604, 828), (766, 820), (762, 800), (606, 806)], MUG_SHADE)
@@ -135,6 +135,10 @@ def draw_mug(buf):
     # a chip on the rim and a shine along the body
     polygon(buf, [(700, 732), (730, 730), (716, 742)], MUG_SHADE)
     ellipse(buf, 660, 758, 40, 9, (255, 252, 248))
+    # coffee still falling from the mouth: the accident just happened, above the puddle
+    for dx, dy, r in [(40, -30, 6), (72, -46, 5), (104, -58, 4)]:
+        ellipse(buf, 790 + dx, 810 + dy, r, r + 4, (110, 70, 40))
+        ellipse(buf, 790 + dx - 2, 810 + dy - 2, r // 2, r // 2 + 1, (170, 126, 88))
 
 
 def draw_cat(buf):
@@ -184,6 +188,9 @@ def draw_cat(buf):
         ellipse(buf, cx + side * 54, 880, 52, 30, CREAM)
         for k in (-1, 0, 1):
             ellipse(buf, cx + side * 54 + k * 16, 890, 6, 10, shade(CREAM, 0.85))
+    # one drop of sweat beside the cheek: the only crack in the act
+    ellipse(buf, cx - 176, 520, 13, 19, (150, 205, 240))
+    ellipse(buf, cx - 178, 513, 5, 8, (220, 240, 252))
 
 
 # ---------------------------------------------------------------- output
